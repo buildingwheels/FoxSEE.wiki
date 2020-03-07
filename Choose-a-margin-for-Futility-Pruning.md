@@ -23,12 +23,42 @@ For type 3 moves, we need to find out what is the maximum gain from a double att
 Here are some positions I have set up for illustration:
 
 `8/8/8/2b1n3/8/3P4/8/8 w - - 0 1`  
+```
+- - - - - - - - 
+- - - - - - - - 
+- - - - - - - - 
+- - ♝ - ♞ - - - 
+- - - - - - - - 
+- - - ♙ - - - - 
+- - - - - - - - 
+- - - - - - - -
+```
 White can move `d3d4`. It is not a capture move, neither checks the king. However, the opponent has no escape from losing a minor piece in the next move. (There are special conditions where this does not apply; however, we only need to consider the ceiling here).
 
 `8/8/8/8/3n4/8/8/2R3Q1 b - - 0 1`  
+```
+- - - - - - - - 
+- - - - - - - - 
+- - - - - - - - 
+- - - - - - - - 
+- - - ♞ - - - - 
+- - - - - - - - 
+- - - - - - - - 
+- - ♖ - - - ♕ - 
+```
 Black can move `d4e2` and either a queen or a rook would be captured in the next round.
 
-`8/8/8/3b4/8/1R6/6Q1/8 w - - 0 1`
+`8/8/8/3b4/8/1R6/6Q1/8 w - - 0 1`  
+```
+- - - - - - - - 
+- - - - - - - - 
+- - - - - - - - 
+- - - ♝ - - - - 
+- - - - - - - - 
+- ♖ - - - - - - 
+- - - - - - ♕ - 
+- - - - - - - - 
+```
 The same thing here, either a rook or a queen would be captured.
 
 Assuming our opponent saves the piece with a larger value, below is the list of gains from some of the possible double-attacks (again, kings are not necessarily to be included):
