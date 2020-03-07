@@ -78,5 +78,4 @@ If it is a promotion move, the following dynamic margin needs to be added on top
 Value_Of(Promotion Piece)
 ```
 
-### Words at Last
-This article is only about sharing the thought process. The actual value provided as a result might be somewhat "overly safe"; the chance to double attack a rook & a queen while improving the positional value to the maximum can barely happen in real chess games. A slightly smaller margin may find a better balance between pruning efficiency & accuracy.
+The actual value provided here might be somewhat "overly safe"; the chance to double attack a rook & a queen while improving the positional value to the maximum can barely happen in real chess games. A slightly smaller margin may find a better balance between pruning efficiency & accuracy.
