@@ -75,8 +75,8 @@ Now hopefully it is clear that the largest possible material gain is `Rook - Paw
 
 If it is a promotion move, the following dynamic margin needs to be added on top of the static margin above:
 ```
-Promotion Piece - Pawn
+Value_Of(Promotion Piece)
 ```
 
 ### Words at Last
-This article is only about sharing the decision process. The actual value provided as a result might be somewhat "overly safe", a slightly smaller margin may find a better balance between pruning efficiency & accuracy.
+This article is only about sharing the thought process. The actual value provided as a result might be somewhat "overly safe"; the chance to double attack a rook & a queen while improving the positional value to the maximum can barely happen in real chess games. A slightly smaller margin may find a better balance between pruning efficiency & accuracy.
