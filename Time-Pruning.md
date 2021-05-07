@@ -13,7 +13,7 @@ if depth == 0 {
       return score;
    }
 
-   time_discount = current_full_move_count - root_full_move_count;
+   time_discount = DISCOUNT_FACTOR * (current_full_move_count - root_full_move_count);
 
    if score > time_discount {
       score -= time_discount;
@@ -31,3 +31,5 @@ This helps in mainly two aspects:
 
 1. It encourages FoxSEE to find breakthroughs in the position; otherwise the score for the same position would decay after time.
 2. It helps to cut off branches with redudant moves; this is also the reason why I consider it as a pruning technique.
+
+At the moment, I use `DISCOUNT_FACTOR = 1` to be safe. In the longer term, I will use tuning to see if a better value can be found.
