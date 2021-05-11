@@ -33,3 +33,32 @@ This helps in mainly two aspects:
 2. It helps to cut off branches with redudant moves; this is also the reason why I consider it as a pruning technique.
 
 At the moment, I use `DISCOUNT_FACTOR = 1` to be safe. In the longer term, I will use tuning to see if a better value can be found.
+
+### Rev 1
+Since v7.18.1, I have made a change to the Time Pruning:
+
+```
+if depth == 0 {
+   score = q_search();
+
+   if !on_pv {
+      return score;
+   }
+
+   full_move_discount = current_full_move_count - root_full_move_count;
+   half_move_discount = current_half_move_count - root_half_move_count
+   time_discount = DISCOUNT_FACTOR * (full_move_discount + half_move_discount);
+
+   if score > time_discount {
+      score -= time_discount;
+   } else if score < time_discount {
+      score += time_discount;
+   } else {
+      score = 0;
+   };
+
+   return score;
+}
+```
+
+The reason to add half-move into the time discount is to encourage exchanges/pawn moves when the position is "stuck".
